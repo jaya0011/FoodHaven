@@ -88,3 +88,19 @@ body:has(dialog[open]) {
     animation: none;
   }
 }
+
+.ticker {
+  animation: ticker 30s linear infinite;
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker {
+    animation: none;
+  }
+}

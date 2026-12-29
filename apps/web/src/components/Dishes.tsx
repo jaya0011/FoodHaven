@@ -3,6 +3,7 @@
 import { useStore } from "@/features/store";
 import { categories, dishes, restaurants } from "@/lib/data";
 import { DishCard } from "./DishCard";
+import { Reveal, SectionHeading } from "./Motion";
 
 const PREVIEW = 8;
 
@@ -36,8 +37,9 @@ export function Dishes() {
     <section id="dishes" aria-labelledby="dishes-title" className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 id="dishes-title" className="text-3xl font-bold sm:text-4xl">{title}</h2>
-          <p className="mt-2 text-muted" aria-live="polite">{shown.length} {shown.length === 1 ? "dish" : "dishes"}</p>
+          <SectionHeading id="dishes-title" eyebrow="From our kitchens" title={title ?? ""}>
+            <p className="mt-2 text-muted" aria-live="polite">{shown.length} {shown.length === 1 ? "dish" : "dishes"}</p>
+          </SectionHeading>
         </div>
         {filtered && (
           <button className="font-semibold underline underline-offset-4" onClick={() => setFilters({ query: "", category: null, restaurant: null })}>
@@ -51,7 +53,7 @@ export function Dishes() {
         </p>
       ) : (
         <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {shown.map((d) => <li key={d.slug}><DishCard dish={d} /></li>)}
+          {shown.map((d, i) => <li key={d.slug}><Reveal delay={(i % 4) * 0.08} className="h-full"><DishCard dish={d} /></Reveal></li>)}
         </ul>
       )}
     </section>

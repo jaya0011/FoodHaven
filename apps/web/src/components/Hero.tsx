@@ -11,7 +11,7 @@ export function Hero() {
   const setFilters = useStore((s) => s.setFilters);
 
   return (
-    <section className="relative isolate -mt-[65px] mb-16 overflow-hidden pt-[65px] bg-[#1c0c06] text-cream">
+    <section className="relative isolate -mt-[65px] overflow-hidden pt-[65px] bg-[#1c0c06] text-cream">
       <HeroBackdrop />
       <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-4 py-6 sm:px-6 md:min-h-[calc(100svh-65px)] md:max-w-7xl md:grid-cols-[1.4fr_1fr] md:py-12">
         <div className="order-last">

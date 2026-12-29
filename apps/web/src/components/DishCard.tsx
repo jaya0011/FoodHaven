@@ -42,11 +42,11 @@ export function DishCard({ dish }: { dish: Dish }) {
   const restaurant = restaurants.find((r) => r.slug === dish.restaurant);
 
   return (
-    <article className="group flex h-full flex-col rounded-3xl border border-line bg-white p-3 transition-transform duration-200 hover:-translate-y-1">
+    <article className="group flex h-full flex-col rounded-3xl border border-line bg-white p-3 transition duration-300 hover:-translate-y-2 hover:border-primary">
       <div className="relative aspect-4/3 overflow-hidden rounded-2xl">
-        <Image src={dish.image} alt={dish.name} fill sizes="(min-width: 1024px) 270px, (min-width: 640px) 45vw, 90vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+        <Image src={dish.image} alt={dish.name} fill sizes="(min-width: 1024px) 270px, (min-width: 640px) 45vw, 90vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
         <button
-          className="absolute right-2 top-2 grid size-10 place-items-center rounded-full bg-cream"
+          className="absolute right-2 top-2 grid size-10 place-items-center rounded-full bg-cream transition-transform hover:scale-110 active:scale-90"
           onClick={() => toggleWish(dish.slug)}
           aria-pressed={wished}
           aria-label={`Save ${dish.name} to wishlist`}
@@ -70,7 +70,7 @@ export function DishCard({ dish }: { dish: Dish }) {
           {qty > 0 ? (
             <QtyControl slug={dish.slug} name={dish.name} qty={qty} />
           ) : (
-            <button className="rounded-full bg-primary px-5 py-2 text-sm font-semibold hover:bg-primary-hover" onClick={() => add(dish)} aria-label={`Add ${dish.name} to cart`}>
+            <button className="rounded-full bg-primary px-5 py-2 text-sm font-semibold transition hover:bg-primary-hover active:scale-90" onClick={() => add(dish)} aria-label={`Add ${dish.name} to cart`}>
               Add
             </button>
           )}

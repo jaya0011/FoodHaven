@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useScroll } from "framer-motion";
 import { Heart, Menu, ShoppingBag, X } from "lucide-react";
 import { formatPrice } from "@freshbite/shared";
 import { cartSummary, useStore } from "@/features/store";
@@ -44,6 +44,7 @@ export function Header() {
   const wishCount = useStore((s) => s.wishlist.length);
   const openDrawer = useStore((s) => s.openDrawer);
   const { count, total } = cartSummary(cart, couponCode);
+  const { scrollYProgress } = useScroll();
 
   const solid = scrolled || menu;
   const icon = `relative grid size-11 place-items-center rounded-full transition-colors ${solid ? "hover:bg-sand" : "hover:bg-cream/10 focus-visible:outline-cream"}`;
@@ -56,7 +57,7 @@ export function Header() {
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link href="/" className="flex items-center gap-2 font-display text-2xl font-extrabold tracking-tight">
-          <span aria-hidden className="grid size-9 place-items-center rounded-xl bg-primary text-xl text-ink">F</span>
+          <motion.span aria-hidden whileHover={{ rotate: -12, scale: 1.1 }} className="grid size-9 place-items-center rounded-xl bg-primary text-xl text-ink">F</motion.span>
           <span>Fresh<span className="text-primary">Bite</span></span>
         </Link>
 
@@ -66,10 +67,9 @@ export function Header() {
               key={l.id}
               href={`#${l.id}`}
               aria-current={active === l.id ? "true" : undefined}
-              className={`relative rounded-full px-4 py-2 ${active === l.id ? "text-ink" : "opacity-80 hover:opacity-100"}`}
+              className={`rounded-full px-4 py-2 transition-colors duration-300 ${active === l.id ? "bg-primary text-ink" : "opacity-80 hover:opacity-100"}`}
             >
-              {active === l.id && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-primary" />}
-              <span className="relative">{l.label}</span>
+              {l.label}
             </a>
           ))}
         </nav>
@@ -88,7 +88,10 @@ export function Header() {
             onClick={() => openDrawer("cart")}
             aria-label={`Cart, ${count} items`}
           >
-            <ShoppingBag size={18} />
+            {/* keyed on the count so the bag hops whenever it changes */}
+            <motion.span key={count} initial={count ? { scale: 1.6, rotate: -20 } : false} animate={{ scale: 1, rotate: 0 }}>
+              <ShoppingBag size={18} />
+            </motion.span>
             <span className={count > 0 ? "" : "hidden sm:inline"}>{count > 0 ? count : "Cart"}</span>
             {count > 0 && <span className="hidden border-l border-ink/30 pl-2 sm:inline">{formatPrice(total)}</span>}
           </button>
@@ -98,12 +101,13 @@ export function Header() {
         </div>
       </div>
       {menu && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line px-4 py-2 md:hidden">
+        <motion.nav id="mobile-nav" aria-label="Mobile" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} className="border-t border-line px-4 py-2 md:hidden">
           {links.map((l) => (
             <a key={l.id} href={`#${l.id}`} onClick={() => setMenu(false)} className="block py-3 font-medium">{l.label}</a>
           ))}
-        </nav>
+        </motion.nav>
       )}
+      {scrolled && <motion.div aria-hidden className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-primary" style={{ scaleX: scrollYProgress }} />}
     </header>
   );
 }
