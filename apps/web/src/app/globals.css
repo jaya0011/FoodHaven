@@ -53,3 +53,38 @@ body:has(dialog[open]) {
     animation-duration: 0.01ms !important;
   }
 }
+
+.bob {
+  animation: bob 5s ease-in-out infinite;
+}
+
+.ember {
+  opacity: 0;
+  animation: rise 9s linear infinite;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-1.8%);
+  }
+}
+
+@keyframes rise {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(3rem, -75vh);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bob, .ember {
+    animation: none;
+  }
+}
