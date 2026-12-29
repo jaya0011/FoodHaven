@@ -1,0 +1,35 @@
+"use client";
+
+import Image from "next/image";
+import { useStore } from "@/features/store";
+import { categories } from "@/lib/data";
+
+export function Categories() {
+  const active = useStore((s) => s.category);
+  const setFilters = useStore((s) => s.setFilters);
+
+  return (
+    <section aria-labelledby="categories-title" className="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 id="categories-title" className="text-2xl font-semibold">What are you craving?</h2>
+      <ul className="mt-6 grid grid-cols-3 gap-4 md:grid-cols-6">
+        {categories.map((c) => (
+          <li key={c.slug}>
+            <button
+              className="group w-full text-center"
+              aria-pressed={active === c.slug}
+              onClick={() => {
+                setFilters({ category: active === c.slug ? null : c.slug, query: "", restaurant: null });
+                document.getElementById("dishes")?.scrollIntoView();
+              }}
+            >
+              <span className={`relative mx-auto block aspect-square w-full max-w-32 overflow-hidden rounded-full border-4 ${active === c.slug ? "border-primary" : "border-transparent"}`}>
+                <Image src={c.image} alt="" fill sizes="128px" className="object-cover transition-transform duration-300 group-hover:scale-110" />
+              </span>
+              <span className="mt-2 block font-medium">{c.name}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
