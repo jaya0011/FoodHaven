@@ -28,6 +28,7 @@ function dish(
 
 export const dishes: Dish[] = [
   dish("margherita", "Wood-fired Margherita", "ember-and-crust", "pizza", 329, "pizza-margherita", true, 4.8, "San Marzano tomato, mozzarella and fresh basil."),
+  dish("paneer-tikka-pizza", "Paneer Tikka Pizza", "ember-and-crust", "pizza", 379, "pizza-paneer", true, 4.9, "Charred paneer, capsicum and onion on a blistered crust."),
   dish("pepperoni", "Loaded Pepperoni", "ember-and-crust", "pizza", 429, "pizza-pepperoni", false, 4.6, "Thin crust covered edge to edge."),
   dish("penne", "Penne Bolognese", "ember-and-crust", "pizza", 349, "pasta", false, 4.4, "Slow-cooked meat sauce and aged cheese."),
   dish("classic-burger", "The Classic Stack", "stack-house", "burgers", 249, "burger-classic", false, 4.7, "Double patty, cheddar, pickles and house sauce."),

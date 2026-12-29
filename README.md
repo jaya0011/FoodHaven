@@ -25,4 +25,4 @@ pnpm build
 
 Phases 0 (setup) and 1 (homepage) are built. The homepage uses sample data from `apps/web/src/lib/data.ts`, and the cart, wishlist and offer are stored in the browser. Checkout, accounts and the database come in later phases.
 
-Dish and restaurant photos are from [Unsplash](https://unsplash.com/license). The hero animation uses layers cut from one owner-supplied burger image (`apps/web/public/hero`). The pizza animation is drawn in code.
+Dish and restaurant photos are from [Unsplash](https://unsplash.com/license). The hero animation uses layers cut from one owner-supplied burger image, plus a cola glass made from an Unsplash photo (`apps/web/public/hero`). The pizza animation uses layers cut from an owner-supplied pizza image (`apps/web/public/pizza`).

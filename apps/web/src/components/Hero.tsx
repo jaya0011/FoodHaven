@@ -11,9 +11,9 @@ export function Hero() {
   const setFilters = useStore((s) => s.setFilters);
 
   return (
-    <section className="relative isolate mb-16 overflow-hidden bg-[#1c0c06] text-cream">
+    <section className="relative isolate -mt-[65px] mb-16 overflow-hidden pt-[65px] bg-[#1c0c06] text-cream">
       <HeroBackdrop />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-4 py-6 sm:px-6 md:min-h-[calc(100svh-4rem)] md:max-w-7xl md:grid-cols-[1.4fr_1fr] md:py-12">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-6 px-4 py-6 sm:px-6 md:min-h-[calc(100svh-65px)] md:max-w-7xl md:grid-cols-[1.4fr_1fr] md:py-12">
         <div className="order-last">
           <motion.div initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }}>
             <p className="inline-block rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-ink">Every bite matters</p>

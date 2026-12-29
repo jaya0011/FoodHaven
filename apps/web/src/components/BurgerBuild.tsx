@@ -7,7 +7,7 @@ import { RotateCcw } from "lucide-react";
 
 // All cut from one picture on the same canvas size, so at rest they line up exactly.
 const layers = ["bun-bottom", "patty", "veg", "lettuce", "bun-top"];
-const floating = ["bit-1", "bit-2", "bit-3", "bit-4", "bit-5", "sparks"];
+const floating = ["bit-1", "bit-2", "bit-3", "bit-4", "leaf", "sparks"];
 const STAGGER = 0.3;
 
 function Piece({ name }: { name: string }) {
@@ -23,10 +23,11 @@ export function BurgerBuild() {
       <div
         className="relative aspect-[1402/1122]"
         role="img"
-        aria-label="A cheeseburger with lettuce, tomato and onion being stacked on a wooden board, with ketchup"
+        aria-label="A cheeseburger with lettuce, tomato and onion being stacked on a wooden board, with a glass of cola and ketchup"
       >
         <div className="absolute inset-x-[2%] bottom-0 h-[12%] rounded-[50%] bg-black/70 blur-2xl" />
         <Piece name="table" />
+        <Piece name="cola" />
         {floating.map((name, i) => (
           <div key={name} className="bob absolute inset-0" style={{ animationDelay: `${i * -1.3}s`, animationDuration: `${4 + (i % 3)}s` }}>
             <Piece name={name} />

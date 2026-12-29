@@ -1,51 +1,96 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { Heart, Menu, ShoppingBag, X } from "lucide-react";
+import { formatPrice } from "@freshbite/shared";
 import { cartSummary, useStore } from "@/features/store";
 
 const links = [
-  { href: "#dishes", label: "Dishes" },
-  { href: "#restaurants", label: "Restaurants" },
-  { href: "#offers", label: "Offers" },
-  { href: "#how", label: "How it works" },
+  { id: "dishes", label: "Dishes" },
+  { id: "restaurants", label: "Restaurants" },
+  { id: "offers", label: "Offers" },
+  { id: "how", label: "How it works" },
 ];
 
-function Badge({ n }: { n: number }) {
-  if (n === 0) return null;
-  return (
-    <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1 text-xs font-bold">
-      {n}
-    </span>
-  );
+/** Whether the page has left the top, and which linked section is being read. */
+function useScrollState() {
+  const [state, setState] = useState<{ scrolled: boolean; active: string | null }>({ scrolled: false, active: null });
+
+  useEffect(() => {
+    const update = () => {
+      const line = window.innerHeight * 0.4;
+      const active = links.find(({ id }) => {
+        const box = document.getElementById(id)?.getBoundingClientRect();
+        return box && box.top <= line && box.bottom > line;
+      })?.id ?? null;
+      const scrolled = window.scrollY > 24;
+      setState((s) => (s.scrolled === scrolled && s.active === active ? s : { scrolled, active }));
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  return state;
 }
 
 export function Header() {
   const [menu, setMenu] = useState(false);
+  const { scrolled, active } = useScrollState();
   const cart = useStore((s) => s.cart);
+  const couponCode = useStore((s) => s.couponCode);
   const wishCount = useStore((s) => s.wishlist.length);
   const openDrawer = useStore((s) => s.openDrawer);
-  const count = cartSummary(cart, null).count;
-  const icon = "relative grid size-11 place-items-center rounded-full hover:bg-sand";
+  const { count, total } = cartSummary(cart, couponCode);
+
+  const solid = scrolled || menu;
+  const icon = `relative grid size-11 place-items-center rounded-full transition-colors ${solid ? "hover:bg-sand" : "hover:bg-cream/10 focus-visible:outline-cream"}`;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-cream/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="font-display text-2xl font-extrabold tracking-tight">
-          Fresh<span className="text-primary">Bite</span>
+    <header
+      className={`sticky top-0 z-30 border-b transition-colors duration-300 ${
+        solid ? "border-line bg-cream/95 text-ink shadow-sm backdrop-blur" : "border-transparent text-cream"
+      }`}
+    >
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+        <Link href="/" className="flex items-center gap-2 font-display text-2xl font-extrabold tracking-tight">
+          <span aria-hidden className="grid size-9 place-items-center rounded-xl bg-primary text-xl text-ink">F</span>
+          <span>Fresh<span className="text-primary">Bite</span></span>
         </Link>
-        <nav aria-label="Main" className="hidden gap-8 text-sm font-medium md:flex">
+
+        <nav aria-label="Main" className={`hidden rounded-full p-1 text-sm font-medium md:flex ${solid ? "bg-sand" : "bg-cream/10"}`}>
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="text-muted hover:text-ink">{l.label}</a>
+            <a
+              key={l.id}
+              href={`#${l.id}`}
+              aria-current={active === l.id ? "true" : undefined}
+              className={`relative rounded-full px-4 py-2 ${active === l.id ? "text-ink" : "opacity-80 hover:opacity-100"}`}
+            >
+              {active === l.id && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-primary" />}
+              <span className="relative">{l.label}</span>
+            </a>
           ))}
         </nav>
-        <div className="flex items-center gap-1">
+
+        <div className="flex items-center gap-1 sm:gap-2">
           <button className={icon} onClick={() => openDrawer("wishlist")} aria-label={`Wishlist, ${wishCount} items`}>
-            <Heart size={20} /><Badge n={wishCount} />
+            <Heart size={20} />
+            {wishCount > 0 && (
+              <span className="absolute right-0 top-0 grid h-5 min-w-5 place-items-center rounded-full bg-primary px-1 text-xs font-bold text-ink">
+                {wishCount}
+              </span>
+            )}
           </button>
-          <button className={icon} onClick={() => openDrawer("cart")} aria-label={`Cart, ${count} items`}>
-            <ShoppingBag size={20} /><Badge n={count} />
+          <button
+            className="flex h-11 items-center gap-2 rounded-full bg-primary px-4 text-sm font-bold text-ink hover:bg-primary-hover"
+            onClick={() => openDrawer("cart")}
+            aria-label={`Cart, ${count} items`}
+          >
+            <ShoppingBag size={18} />
+            <span className={count > 0 ? "" : "hidden sm:inline"}>{count > 0 ? count : "Cart"}</span>
+            {count > 0 && <span className="hidden border-l border-ink/30 pl-2 sm:inline">{formatPrice(total)}</span>}
           </button>
           <button className={`${icon} md:hidden`} onClick={() => setMenu(!menu)} aria-expanded={menu} aria-controls="mobile-nav" aria-label="Menu">
             {menu ? <X size={20} /> : <Menu size={20} />}
@@ -55,7 +100,7 @@ export function Header() {
       {menu && (
         <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line px-4 py-2 md:hidden">
           {links.map((l) => (
-            <a key={l.href} href={l.href} onClick={() => setMenu(false)} className="block py-3 font-medium">{l.label}</a>
+            <a key={l.id} href={`#${l.id}`} onClick={() => setMenu(false)} className="block py-3 font-medium">{l.label}</a>
           ))}
         </nav>
       )}
